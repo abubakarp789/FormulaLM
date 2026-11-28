@@ -2,7 +2,7 @@
 
 - **Author and repository owner:** Abu Bakar (GitHub: `abubakarp789`; Hugging Face and ModelScope: `abubakar56`)
 
-Facts below were checked on **24 Nov 2026** against the Hugging Face Hub API and the files committed in this repo. Anything that cannot be proven from a file or API response is marked **UNVERIFIED**.
+Facts below were checked on **24–28 Nov 2026** against the Hugging Face Hub API, ModelScope Hub, and the files committed in this repo. Anything that cannot be proven from a file or API response is marked **UNVERIFIED**.
 
 ## 1. Base model
 
@@ -20,7 +20,7 @@ Unsloth swaps `Qwen/Qwen3-1.7B` for its pre-quantized 4-bit mirror when `load_in
 | Field | Value | Evidence |
 |---|---|---|
 | Mirror repo | `unsloth/Qwen3-1.7B-unsloth-bnb-4bit` | `base_model_name_or_path` in both adapters' `adapter_config.json` on the Hub |
-| Mirror revision loaded | `a972f4304f86a0a705d35b378d7a7675d58063a7` | `loaded_revision` in `results/train_qlora_v1/run_summary.json` and `results/train_qlora_v2/run_summary.json`; HF API confirms this `sha` exists in the mirror repo |
+| Mirror revision loaded | `a972f4304f86a0a705d35b378d7a7675d58063a7` | `loaded_revision` in `results/train_qlora_v1/run_summary.json`, `results/train_qlora_v2/run_summary.json`, and `results/train_qlora_v3/run_summary.json`; HF API confirms this `sha` exists in the mirror repo |
 | Mirror license / declared base | Apache-2.0 / `Qwen/Qwen3-1.7B` | HF API `cardData` of the mirror |
 | Mirror weights identical to `Qwen/Qwen3-1.7B@70d244c` before quantization | **UNVERIFIED** | Not checked byte-for-byte |
 
@@ -28,17 +28,17 @@ Unsloth swaps `Qwen/Qwen3-1.7B` for its pre-quantized 4-bit mirror when `load_in
 
 ## 3. LoRA adapters
 
-Both adapters: `r=16`, `lora_alpha=32`, `lora_dropout=0.0`, targets `q,k,v,o,gate,up,down_proj`, `peft_version=0.21.2`, `task_type=CAUSAL_LM` (from the Hub `adapter_config.json`).
+All three adapters: `r=16`, `lora_alpha=32`, `lora_dropout=0.0`, targets `q,k,v,o,gate,up,down_proj`, `peft_version=0.21.2`, `task_type=CAUSAL_LM` (from the Hub `adapter_config.json`).
 
-| | v1 (frozen fallback, git tag `v1-frozen`) | v2 |
-|---|---|---|
-| Hugging Face repo | [`abubakar56/formulalm-qwen3-1.7b-lora`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora) (public) | [`abubakar56/formulalm-qwen3-1.7b-lora-v2`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora-v2) (public) |
-| Hub commit at audit | `d9909249c496134ecc72e1d77bdc22e6e0461537` | `e2dd7e8115406ffcdbbdfa60d6f2f10b4aaf2595` |
-| `adapter_model.safetensors` | 69,782,384 bytes, LFS sha256 `3301483e8e925196efc78d57fdeab3e7cf1b71f4c1347d99d7c4c86ab8f8615c` | 69,782,384 bytes, LFS sha256 `9c085a87fa60d28896599b2dba6ba425ee3bc5656596763175a1bd75ae7e422f` |
-| Hub repo created | 2026-11-23T22:50:56Z | 2026-11-24T11:11:33Z |
-| Training run | `qlora_v1`, commit `b9e32c7`, `config/train_qlora.yaml` | `qlora_v2`, commit `da2ad22`, `config/train_qlora_v2.yaml` |
-| Best checkpoint (val `eval_loss`) | `checkpoint-200` (0.004240) | `checkpoint-400` (0.003975) |
-| Drive copy | Colab account A: `/content/drive/MyDrive/FormulaLM/qlora_v1/adapter` | Colab account B: `/content/drive/MyDrive/FormulaLM/qlora_v2/adapter` |
+| | v1 (frozen fallback, `v1-frozen`) | v2 (`v2-ship`) | **v3 (primary shipped, `v3-ship`)** |
+|---|---|---|---|
+| Hugging Face repo | [`abubakar56/formulalm-qwen3-1.7b-lora`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora) (public) | [`abubakar56/formulalm-qwen3-1.7b-lora-v2`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora-v2) (public) | [`abubakar56/formulalm-qwen3-1.7b-lora-v3`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora-v3) (public) |
+| ModelScope mirror | [`abubakar56/formulalm-qwen3-1.7b-lora`](https://www.modelscope.ai/models/abubakar56/formulalm-qwen3-1.7b-lora) | [`abubakar56/formulalm-qwen3-1.7b-lora-v2`](https://www.modelscope.ai/models/abubakar56/formulalm-qwen3-1.7b-lora-v2) | [`abubakar56/formulalm-qwen3-1.7b-lora-v3`](https://www.modelscope.ai/models/abubakar56/formulalm-qwen3-1.7b-lora-v3) |
+| `adapter_model.safetensors` | 69,782,384 bytes, LFS sha256 `3301483e8e925196...` | 69,782,384 bytes, LFS sha256 `9c085a87fa60d288...` | 69,782,384 bytes, LFS sha256 `cd59f32aa8906ff7...` |
+| Hub repo created | 2026-11-23T22:50:56Z | 2026-11-24T11:11:33Z | 2026-11-28T15:34:39Z |
+| Training run | `qlora_v1`, commit `b9e32c7`, `config/train_qlora.yaml` | `qlora_v2`, commit `da2ad22`, `config/train_qlora_v2.yaml` | `qlora_v3`, commit `fd234a6`, `config/train_qlora_v3.yaml` |
+| Best checkpoint (val `eval_loss`) | `checkpoint-200` (0.004240) | `checkpoint-400` (0.003975) | `checkpoint-300` (**0.00155**) |
+| Drive copy | Colab account A: `/content/drive/MyDrive/FormulaLM/qlora_v1/adapter` | Colab account B: `/content/drive/MyDrive/FormulaLM/qlora_v2/adapter` | `/content/drive/MyDrive/FormulaLM/v3/qlora_v3/adapter` |
 
 ### Which checkpoint each Hub adapter corresponds to
 
@@ -67,4 +67,21 @@ Exported in `notebooks/05_merge_quantize.ipynb` using `Qwen/Qwen3-1.7B@70d244cc`
 | `formulalm-qwen3-1.7b-v2-q8_0.gguf` | `Q8_0` | 1,749.45 | `56dee17960b60da3` |
 | `formulalm-qwen3-1.7b-v2-q5_k_m.gguf` | `Q5_K_M` | 1,199.61 | `ca91c683279434a8` |
 | `formulalm-qwen3-1.7b-v2-q4_k_m.gguf` | `Q4_K_M` | 1,056.11 | `aebb66e3b210d251` |
+
+## 6. Primary Merged 16-bit & Quantized GGUF Release (`v3-ship`, 28 Nov 2026)
+
+Trained, merged into `Qwen/Qwen3-1.7B@70d244cc` (fp16), and quantized to `Q5_K_M` in [`notebooks/06_train_export_v3.ipynb`](../notebooks/06_train_export_v3.ipynb) using Unsloth `2026.11.12` and `llama.cpp` release `b12728`.
+
+- **Hugging Face GGUF repo:** [`abubakar56/formulalm-qwen3-1.7b-gguf`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-gguf) (public)
+- **ModelScope GGUF mirror:** [`abubakar56/formulalm-qwen3-1.7b-gguf`](https://www.modelscope.ai/models/abubakar56/formulalm-qwen3-1.7b-gguf) (public)
+- **Ollama Modelfiles:** `deploy/Modelfile` (primary, points to `v3-q5_k_m`), `deploy/Modelfile.v3.Q5_K_M`, plus `v2` Modelfiles (`Modelfile.Q5_K_M`, `Modelfile.Q8_0`, `Modelfile.Q4_K_M`).
+
+| File | Quant | Size (MB) | LFS SHA-256 (first 16 hex) |
+|---|---|---:|---|
+| **`formulalm-qwen3-1.7b-v3-q5_k_m.gguf`** *(Primary)* | **`Q5_K_M`** | **1,199.61** | **`b61d7cfbdf2266a4`** |
+
+## 7. Larger-Model Baseline Provenance (`Qwen3-4B-Instruct-2507`)
+
+- **Model:** Official non-thinking `qwen3:4b-instruct-2507-q4_K_M` (`2,497.0 MB`, `3,038.5 MB` loaded RAM on local CPU Ollama `0.40.18`), chosen explicitly over Ollama's default `qwen3:4b` tag (which serves `Qwen3-4B-Thinking-2507` and ignores `think: false`).
+- **Saved results:** [`results/baseline_4b_real_v2/metrics.json`](../results/baseline_4b_real_v2/metrics.json) (`28/50 = 56.0%`, `5.49 tok/s`, `6.35 s` avg latency).
 

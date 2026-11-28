@@ -64,3 +64,26 @@ All v1 and v2 runs below come directly from saved files under `results/` (see [`
 - **Adapter Hugging Face repo:** [`abubakar56/formulalm-qwen3-1.7b-lora`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora)
 - **Adapter Hugging Face commit:** `d9909249c496134ecc72e1d77bdc22e6e0461537` (`checkpoint-200` inferred)
 - Frozen `results/ft_v1_synthetic` and `results/ft_v1_real` remain untouched.
+
+---
+
+## 5. Post-v2 Iteration — Promotion of `v3-ship` (28 Nov 2026)
+
+**Verdict:** **`SHIP_V3`** (git tag `v3-ship`; `v2-ship` and `v1-frozen` remain public for full reproducibility).
+
+### Motivation
+Error taxonomy analysis of `v2 Q5_K_M` on the independent NeurIPS 2024 `SpreadsheetBench Verified 400` subset (`N = 56`, [`results/external_bench/error_taxonomy.md`](../results/external_bench/error_taxonomy.md)) revealed that while `v2` doubled base `Qwen3-1.7B` accuracy (`21.4%` vs `10.7%`, `p = 0.1460`), `13/56` predictions (`23.2%`) failed due to circular target-cell references and `18/19` untrained real-workbook idioms (running anchored windows `$D$2:D2`, 2D `INDEX+MATCH+MATCH`, dynamic wildcards, non-row-1 headers, side-by-side criteria tables) failed.
+
+### Zero-leakage `v3` training & verified results
+`src/data/v3_realwb_generator.py` generated `3,500` execution-verified, 100% synthetic real-workbook-style training examples combined with `6,500` stratified `train_v2` rows (`train_v3.jsonl`, `10,000` rows; `val_v3.jsonl`, `700` rows; `tests/test_v3_dataset.py` verifies zero held-out sheets and zero prompt overlap with `SpreadsheetBench`, `test_real_v2`, or `test_real`). Training (`config/train_qlora_v3.yaml`, `max_seq_length=1024`, 1 epoch = 625 steps, `lr=1.5e-4`, 26.1 min on Colab T4, peak 4.24 GB VRAM) reached **`best_eval_loss = 0.00155`** at `checkpoint-300`.
+
+| Benchmark | Base `1.7B` (0-shot) | Base `Qwen3-4B` (CPU) | `v2 Q5_K_M` (Local CPU) | **`v3 Q5_K_M` (Local CPU, Shipped)** | **`v3` (Merged FP16, T4)** | Exact McNemar (`v3 Q5_K_M` vs Base) |
+|---|---:|---:|---:|---:|---:|---|
+| `test_real_v2` (`N=50`) | 46.0% (23/50) | 56.0% (28/50) | 86.0% (43/50) | **90.0% (45/50, `[78.6%, 95.7%]`)** | **94.0% (47/50, `[83.8%, 97.9%]`)** | vs 1.7B: `+44.0 pp` (**`p = 2.98e-06`**)<br>vs 4B: `+34.0 pp` (**`p = 7.63e-05`**) |
+| `SpreadsheetBench` (`N=56`) | 10.7% (6/56) | — | 21.4% (12/56, `p = 0.146`) | **30.4% (17/56, `[19.9%, 43.3%]`)** | **32.1% (18/56, `[21.4%, 45.2%]`)** | vs 0-shot: `+19.6 pp`, `13/2` (**`p = 0.0074`**)<br>vs 5-shot: `+19.6 pp`, `12/1` (**`p = 0.0034`**) |
+
+- **Why `SHIP_V3` stands:** `v3 Q5_K_M` strictly beats `v2 Q5_K_M` on local CPU across **both** benchmarks (`+4.0 pp` with `2/0` wins/losses on `test_real_v2`; `+8.9 pp` and `-38%` circular references `13 → 8` on `SpreadsheetBench`), achieves **`p < 0.01` statistical significance on both suites**, and keeps identical disk size (`1,199.6 MB`) while fitting cleanly in `1.70–1.91 GB` RAM on an 8 GB CPU-only laptop.
+- **Primary `v3-ship` artifacts (Hugging Face & ModelScope `abubakar56`):**
+  - GGUF: `formulalm-qwen3-1.7b-v3-q5_k_m.gguf` (`1,199.61 MB`, LFS SHA-256 `b61d7cfbdf2266a43ee52e6b37f1ba8101a92e0af9bc497c039e8a290ced0568`) in [`abubakar56/formulalm-qwen3-1.7b-gguf`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-gguf)
+  - LoRA adapter: [`abubakar56/formulalm-qwen3-1.7b-lora-v3`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora-v3) (`adapter_model.safetensors` `69,782,384` bytes, LFS SHA-256 `cd59f32aa8906ff7ba6f4a63c2086f0ed7e44fc757160d073ea736c68bf16408`)
+  - Detailed changelog: [`docs/v3_changelog.md`](v3_changelog.md)

@@ -16,29 +16,89 @@ tags:
 - qwen-local-hackathon-2026
 ---
 
-# FormulaLM — Qwen3-1.7B LoRA Adapter (`v3-ship`)
+# FormulaLM — Qwen3-1.7B LoRA Adapter (`v3-ship`, Primary)
 
-PEFT LoRA adapter (`r=16`, `lora_alpha=32`, `lora_dropout=0.0`, all 7 linear layers) trained with Unsloth QLoRA (`max_seq_length=1024`) on `Qwen/Qwen3-1.7B` in **non-thinking mode** to convert spreadsheet schemas (including real-workbook `Sample cells:` previews and multi-table layouts) + plain-English requests into single executable Excel formulas (`=...`).
+PEFT LoRA adapter (`r=16`, `lora_alpha=32`, `lora_dropout=0.0`, all 7 linear layers `q/k/v/o/gate/up/down_proj`) trained with Unsloth QLoRA (`max_seq_length=1024`) on `Qwen/Qwen3-1.7B` in **non-thinking mode** (`enable_thinking=False`) to convert spreadsheet schemas (including real-workbook `Sample cells:` previews and multi-table layouts) + plain-English requests into single executable Excel formulas (`=...`).
 
-- **Recommended local GGUF release (`v3 Q5_K_M`, 1.20 GB):** [`abubakar56/formulalm-qwen3-1.7b-gguf`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-gguf) (`formulalm-qwen3-1.7b-v3-q5_k_m.gguf`)
+- **Recommended local GGUF release (`v3 Q5_K_M`, 1.20 GB):** [Hugging Face GGUF](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-gguf) · [ModelScope GGUF](https://www.modelscope.ai/models/abubakar56/formulalm-qwen3-1.7b-gguf) (`formulalm-qwen3-1.7b-v3-q5_k_m.gguf`)
+- **ModelScope mirror of this adapter:** [`abubakar56/formulalm-qwen3-1.7b-lora-v3`](https://www.modelscope.ai/models/abubakar56/formulalm-qwen3-1.7b-lora-v3)
 - **Earlier adapters:** [`v2`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora-v2) · [`v1-frozen`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora)
 - **Base model:** [`Qwen/Qwen3-1.7B`](https://huggingface.co/Qwen/Qwen3-1.7B) (revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, **Apache-2.0**)
-- **Source code:** [`abubakarp789/FormulaLM`](https://github.com/abubakarp789/FormulaLM) (MIT code license)
+- **Source code, CLI & Gradio app:** [`abubakarp789/FormulaLM`](https://github.com/abubakarp789/FormulaLM) (MIT code license)
+- **Demo video:** [Watch local CPU demo on X](https://x.com/abubakarp56/status/2126392963379179557)
 - **Author:** Abu Bakar (GitHub: [`abubakarp789`](https://github.com/abubakarp789); Hugging Face and ModelScope: `abubakar56`)
-- **License:** **Apache-2.0**, inherited from [`Qwen/Qwen3-1.7B`](https://huggingface.co/Qwen/Qwen3-1.7B).
+- **License:** **Apache-2.0**, inherited from [`Qwen/Qwen3-1.7B`](https://huggingface.co/Qwen/Qwen3-1.7B). Credit to the Qwen team and Junaid Shaukat & Qwen Pakistan ([`junaiddshaukat/finetune-anywhere`](https://github.com/junaiddshaukat/finetune-anywhere)).
+
+> **Base-model merge note:** Unsloth records `unsloth/Qwen3-1.7B-unsloth-bnb-4bit` (`a972f430...`) in `adapter_config.json` during 4-bit QLoRA training. For 16-bit evaluation and GGUF merging, explicitly load `Qwen/Qwen3-1.7B` at revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e` in `float16` before calling `PeftModel.from_pretrained(...)`.
+
+## Quick Start (`transformers` + `peft`)
+
+```python
+import torch
+from peft import PeftModel
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+BASE_ID = "Qwen/Qwen3-1.7B"
+BASE_REV = "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+ADAPTER_ID = "abubakar56/formulalm-qwen3-1.7b-lora-v3"
+
+tok = AutoTokenizer.from_pretrained(BASE_ID, revision=BASE_REV)
+base = AutoModelForCausalLM.from_pretrained(
+    BASE_ID, revision=BASE_REV, dtype=torch.float16, device_map="auto"
+)
+model = PeftModel.from_pretrained(base, ADAPTER_ID).eval()
+
+messages = [
+    {
+        "role": "system",
+        "content": (
+            "You are FormulaLM. Given a spreadsheet schema and a user request, reply with only "
+            "the Excel formula starting with '='. No explanation, no markdown."
+        ),
+    },
+    {
+        "role": "user",
+        "content": (
+            "Sheet: sales_retail_store (rows 2..115)\n"
+            "Columns:\nA: Receipt Code (text)\nB: Sale Date (date)\n"
+            "C: Store Branch (category)\nD: Item Name (text)\n"
+            "E: Quantity (integer)\nF: Net Amount (decimal)\n\n"
+            "Request: Total Net Amount for the Mirehaven branch"
+        ),
+    },
+]
+prompt = tok.apply_chat_template(
+    messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
+)
+inputs = tok(prompt, return_tensors="pt").to(model.device)
+out = model.generate(**inputs, max_new_tokens=96, do_sample=False)
+print(tok.decode(out[0, inputs["input_ids"].shape[1] :], skip_special_tokens=True).strip())
+```
+
+For local CPU inference via Ollama or `llama.cpp`, use the ready-to-run `v3 Q5_K_M` GGUF and `Modelfile` in [`abubakar56/formulalm-qwen3-1.7b-gguf`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-gguf).
 
 ## What Improved in `v3` (Zero-Leakage Real-Workbook Generalization)
 
-- **Training data (`train_v3.jsonl`, 10,000 rows; `val_v3.jsonl`, 700 rows):** 6,500 stratified `train_v2` rows + 3,500 brand-new, 100% synthetic, execution-verified real-workbook examples covering `Sample cells:` previews, varied start rows (`2..4`), explicit non-circular target-cell phrasing, side-by-side criteria tables, drag-down running anchors (`$A$2:A2`), 2D `INDEX+MATCH+MATCH` lookups, dynamic wildcards (`"*"&cell&"*"`), and blank-guarded nested `IF`s. Automated tests verify zero held-out sheets and zero prompt overlap with `SpreadsheetBench`, `test_real_v2`, or `test_real`.
-- **Training (`config/train_qlora_v3.yaml`):** Unsloth `2026.11.12` on free Google Colab Tesla T4 (`14.56 GB` VRAM), `max_seq_length=1024`, 1 epoch (625 steps), `lr=1.5e-4` cosine, `weight_decay=0.05`, `seed=42`, **26.1 min**, peak **4.24 GB VRAM**, best `checkpoint-300` (`eval_loss = 0.00155`).
+- **Training data (`train_v3.jsonl`, 10,000 rows; `val_v3.jsonl`, 700 rows):**
+  - `6,500` stratified `train_v2` rows (20 training sheets, 62 templates) + `3,500` brand-new, 100% synthetic, execution-verified real-workbook-style examples generated by `src/data/v3_realwb_generator.py` (`seed=42`) across 6 structural families: `side_by_side_agg` (989), `running_anchored` (710), `row_logic_and_text` (660), `matrix_2d_lookup` (502), `date_and_wildcard` (473), and `lookup_table_cell` (166).
+  - Explicitly models `Sample cells:` previews, varied start rows (`2..4`), non-circular target-cell phrasing, side-by-side criteria tables, drag-down running anchors (`$A$2:A2`), 2D `INDEX+MATCH+MATCH` lookups, dynamic wildcards (`"*"&cell&"*"`), and blank-guarded nested `IF`s.
+  - Automated tests (`tests/test_v3_dataset.py`) enforce zero held-out sheets and zero prompt overlap with `SpreadsheetBench` (`external_bench.csv`), `test_real_v2.csv`, or `test_real_DRAFT.csv`. No model-generated paraphrase augmentation or scraped data was used.
+- **Authorship statement:** Author and repository owner: Abu Bakar (GitHub: `abubakarp789`; Hugging Face and ModelScope: `abubakar56`). Abu Bakar conceived the project and defined the task, scope, evaluation design and all engineering decisions; ran all training, evaluation, quantization and local CPU benchmarks; published the models; and reviewed and approved all code, synthetic data, test sets and results in this repository. An AI coding assistant (Google Antigravity) was used under his direction to help generate code and synthetic data (templates, phrasing patterns, sheets) and to draft test requests; all AI-assisted output was reviewed and approved by Abu Bakar. Code and synthetic data: MIT. Fine-tuned adapters and quantized GGUF weights are Apache-2.0 derivatives of `Qwen/Qwen3-1.7B`.
+- **Hyperparameters (`config/train_qlora_v3.yaml`):** Unsloth `2026.11.12`, 4-bit QLoRA (`r=16`, `lora_alpha=32`, `lora_dropout=0.0`, all 7 linear layers), `max_seq_length=1024`, `train_on_responses_only=True` (`enable_thinking=False`), 1 epoch (625 steps), effective batch 16 (`4 × 4`), `lr=1.5e-4` cosine, `warmup_ratio=0.06`, `weight_decay=0.05`, `adamw_8bit`, `eval_steps=100`, `seed=42`. Best checkpoint: `checkpoint-300` (**`eval_loss = 0.00155`**).
+- **Hardware:** Free Google Colab Tesla T4 (14.56 GB VRAM) — **26.1 min** (`1,567 s`), peak **4.24 GB VRAM**.
 
 ## Verified Results (`v3` vs `v2` & Baselines)
 
-| Benchmark | Base `1.7B` (0-shot / 5-shot) | Base `Qwen3-4B-Instruct` (CPU) | FormulaLM `v2` (`Q5_K_M` CPU) | **FormulaLM `v3` (`Q5_K_M` CPU)** | **FormulaLM `v3` (FP16)** |
+Every formula is executed in Python `formulas 1.3.4` against real `.xlsx` workbooks (`tol=1e-6`). Brackets show 95% Wilson CIs; `p`-values are exact two-sided paired McNemar tests.
+
+| Benchmark | Base `1.7B` (0-shot / 5-shot) | Base `Qwen3-4B-Instruct` (`Q4_K_M`, CPU) | FormulaLM `v2` (`Q5_K_M`, CPU) | **FormulaLM `v3` (`Q5_K_M`, CPU)** | **FormulaLM `v3` (Merged FP16, T4)** |
 |---|---:|---:|---:|---:|---:|
-| **`test_real_v2` (`N=50`)** | 46.0% / 58.0% | 56.0% (`28/50`) | 86.0% (`43/50`) | **90.0% (`45/50`, `p = 7.63e-05` vs 4B)** | **94.0% (`47/50`)** |
-| **External `SpreadsheetBench` (`N=56`)** | 10.7% / 10.7% | — | 21.4% (`12/56`, `p = 0.146`) | **30.4% (`17/56`, `2.83×`, `p = 0.0074`)** | **32.1% (`18/56`, `3.0×`)** |
+| **`test_real_v2` (`N=50`)** | 46.0% / 58.0% | 56.0% (`28/50`, `3.04 GB` RAM) | 86.0% (`43/50`) | **90.0% (`45/50`, `[78.6%, 95.7%]`, `p = 7.63e-05` vs 4B)** | **94.0% (`47/50`, `[83.8%, 97.9%]`)** |
+| **External `SpreadsheetBench` (`N=56`)** | 10.7% / 10.7% (`6/56`) | — | 21.4% (`12/56`, `p = 0.1460`) | **30.4% (`17/56`, `[19.9%, 43.3%]`, `2.83×`, `p = 0.0074`)** | **32.1% (`18/56`, `3.0×`, `p = 0.0042`)** |
+
+- **Local CPU footprint (`v3 Q5_K_M`, Windows 11, Intel Core i5-8365U, 8 GB RAM, 0 GPU, Ollama `0.40.18`):** `1,199.6 MB` disk, `1,702.5 MB` loaded RAM (`1,909.3 MB` peak at 4096 ctx), `10.7 tok/s` (`9.9 tok/s` on SpreadsheetBench).
+- **`SpreadsheetBench` error reduction (`v2 → v3`):** Circular self-references dropped **38%** (`13` → `8`), standard trained patterns rose to **37.8% (`14/37`)**, and complex idioms tripled to **15.8% (`3/19`)**.
 
 ## Limitations
 
-Excel dialect only (36 non-volatile single-sheet functions), synthetic training data only, and `test_real_v2` is small (`N=50`) and AI-drafted with author review. Always verify generated formulas before production use.
+Excel dialect only (36 non-volatile single-sheet functions, volatile `TODAY`/`NOW`/`RAND` excluded), synthetic training data only, and `test_real_v2` is small (`N=50`, 95% Wilson CIs ~17–20 pp wide) and AI-drafted with author review (therefore not fully independent). Multi-sheet references, CSE boolean array formulas, and deeply nested IF chains can still fail. Always verify generated formulas before production use.

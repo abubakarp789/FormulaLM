@@ -18,9 +18,12 @@ tags:
 
 # FormulaLM — Qwen3-1.7B LoRA Adapter (`v2-ship`)
 
+> **Newer primary release available (`v3-ship`):** FormulaLM `v3` improves local CPU execution accuracy on `test_real_v2` (`86.0% → 90.0%`; `94.0%` FP16) and independent `SpreadsheetBench` (`21.4% → 30.4%`, `p = 0.0074`, cutting circular references by 38%). Use [`abubakar56/formulalm-qwen3-1.7b-lora-v3`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora-v3) ([ModelScope](https://www.modelscope.ai/models/abubakar56/formulalm-qwen3-1.7b-lora-v3)) or `formulalm-qwen3-1.7b-v3-q5_k_m.gguf` in [`abubakar56/formulalm-qwen3-1.7b-gguf`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-gguf). This `v2-ship` adapter remains public for reproducibility of the `v1 → v2` comparison and quantization ladder.
+
 PEFT LoRA adapter (`r=16`, `lora_alpha=32`, `lora_dropout=0.0`, all 7 linear layers) trained with Unsloth QLoRA on `Qwen/Qwen3-1.7B` in **non-thinking mode** to convert spreadsheet schemas + plain-English requests into single executable Excel formulas (`=...`).
 
-- **Recommended local GGUF release (`Q5_K_M`, 1.20 GB):** [`abubakar56/formulalm-qwen3-1.7b-gguf`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-gguf)
+- **Latest primary GGUF release (`v3 Q5_K_M`, 1.20 GB):** [`abubakar56/formulalm-qwen3-1.7b-gguf`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-gguf) ([ModelScope](https://www.modelscope.ai/models/abubakar56/formulalm-qwen3-1.7b-gguf))
+- **Latest primary LoRA adapter (`v3-ship`):** [`abubakar56/formulalm-qwen3-1.7b-lora-v3`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora-v3)
 - **Frozen fallback adapter (`v1-frozen`):** [`abubakar56/formulalm-qwen3-1.7b-lora`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora)
 - **Base model:** [`Qwen/Qwen3-1.7B`](https://huggingface.co/Qwen/Qwen3-1.7B) (revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, **Apache-2.0**)
 - **Source code:** [`abubakarp789/FormulaLM`](https://github.com/abubakarp789/FormulaLM) (MIT code license)

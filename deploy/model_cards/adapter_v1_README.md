@@ -18,10 +18,11 @@ tags:
 
 # FormulaLM — Qwen3-1.7B LoRA Adapter (`v1-frozen` Fallback)
 
-Frozen v1 QLoRA adapter (`checkpoint-200`, `val` loss `0.004240`) retained publicly as the reproducible fallback (`v1-frozen`). For deployment, use the shipping v2 release:
+Frozen v1 QLoRA adapter (`checkpoint-200`, `val` loss `0.004240`) retained publicly as the reproducible baseline adapter (`v1-frozen`). For deployment, use the latest **`v3-ship`** release:
 
-- **Primary local GGUF (`v2-ship Q5_K_M`, 1.20 GB):** [`abubakar56/formulalm-qwen3-1.7b-gguf`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-gguf)
-- **Shipping v2 LoRA adapter (`v2-ship`):** [`abubakar56/formulalm-qwen3-1.7b-lora-v2`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora-v2)
+- **Primary local GGUF (`v3-ship Q5_K_M`, 1.20 GB):** [`abubakar56/formulalm-qwen3-1.7b-gguf`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-gguf) ([ModelScope](https://www.modelscope.ai/models/abubakar56/formulalm-qwen3-1.7b-gguf))
+- **Primary `v3` LoRA adapter (`v3-ship`):** [`abubakar56/formulalm-qwen3-1.7b-lora-v3`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora-v3) ([ModelScope](https://www.modelscope.ai/models/abubakar56/formulalm-qwen3-1.7b-lora-v3))
+- **Previous `v2` LoRA adapter (`v2-ship`):** [`abubakar56/formulalm-qwen3-1.7b-lora-v2`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora-v2)
 - **Base model:** [`Qwen/Qwen3-1.7B`](https://huggingface.co/Qwen/Qwen3-1.7B) (revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, **Apache-2.0**)
 - **Source code:** [`abubakarp789/FormulaLM`](https://github.com/abubakarp789/FormulaLM) (MIT code license)
 - **Author:** Abu Bakar (GitHub: [`abubakarp789`](https://github.com/abubakarp789); Hugging Face and ModelScope: `abubakar56`)
