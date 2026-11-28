@@ -52,3 +52,5 @@ select = ["E", "F", "I", "B", "UP"]
 # Keep natural-language phrasing strings one-per-line for readability.
 "src/data/templates.py" = ["E501"]
 "src/data/v2_augmentations.py" = ["E501"]
+"src/data/v3_realwb_generator.py" = ["E501"]
+"scripts/build_v3_colab_notebook.py" = ["E501"]

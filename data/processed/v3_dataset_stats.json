@@ -1,0 +1,17 @@
+{
+  "train_v3_total": 10000,
+  "train_v2_kept": 6500,
+  "train_realwb_added": 3500,
+  "val_v3_total": 700,
+  "val_original": 500,
+  "val_realwb_added": 200,
+  "realwb_family_counts": {
+    "side_by_side_agg": 989,
+    "date_and_wildcard": 473,
+    "running_anchored": 710,
+    "row_logic_and_text": 660,
+    "matrix_2d_lookup": 502,
+    "lookup_table_cell": 166
+  },
+  "system_prompt": "You are FormulaLM. Given a spreadsheet schema and a user request, reply with only the Excel formula starting with '='. No explanation, no markdown."
+}

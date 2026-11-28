@@ -189,8 +189,18 @@ def compute_all_stats() -> dict[str, Any]:
         ),
         (
             "colab_q5_k_m",
-            "FormulaLM Q5_K_M (Colab llama-server)",
+            "FormulaLM v2 Q5_K_M (Colab llama-server)",
             "results/quant_q5_k_m_real_v2/predictions.jsonl",
+        ),
+        (
+            "local_v3_q5_k_m",
+            "FormulaLM v3 Q5_K_M (Local CPU, Shipped)",
+            "results/local_benchmark/local_v3_q5_k_m_real_v2/predictions.jsonl",
+        ),
+        (
+            "v3_fp16",
+            "FormulaLM v3 (Merged FP16, Colab T4)",
+            "results/v3_fp16_real_v2/predictions.jsonl",
         ),
     ]
     rv2_preds: dict[str, dict[str, int]] = {}
@@ -215,6 +225,12 @@ def compute_all_stats() -> dict[str, Any]:
         }
 
     rv2_pairs_spec = [
+        ("local_v3_q5_k_m", "base_1_7b_0shot"),
+        ("local_v3_q5_k_m", "base_1_7b_5shot"),
+        ("local_v3_q5_k_m", "base_4b_0shot"),
+        ("local_v3_q5_k_m", "local_q5_k_m"),
+        ("v3_fp16", "base_4b_0shot"),
+        ("v3_fp16", "ft_v2_bf16"),
         ("local_q5_k_m", "base_1_7b_0shot"),
         ("local_q5_k_m", "base_1_7b_5shot"),
         ("local_q5_k_m", "base_4b_0shot"),
@@ -310,8 +326,18 @@ def compute_all_stats() -> dict[str, Any]:
         ),
         (
             "ext_formulalm_q5_k_m",
-            "FormulaLM Q5_K_M (0-shot, CPU)",
+            "FormulaLM v2 Q5_K_M (0-shot, CPU)",
             "results/external_bench/ext_formulalm_q5_k_m/predictions.jsonl",
+        ),
+        (
+            "ext_formulalm_v3_q5_k_m",
+            "FormulaLM v3 Q5_K_M (0-shot, CPU, Shipped)",
+            "results/external_bench/ext_formulalm_v3_q5_k_m/predictions.jsonl",
+        ),
+        (
+            "ext_formulalm_v3_fp16",
+            "FormulaLM v3 (Merged FP16, Colab T4)",
+            "results/v3_fp16_external_bench/predictions.jsonl",
         ),
     ]
     ext_preds = {
@@ -335,6 +361,10 @@ def compute_all_stats() -> dict[str, Any]:
         }
         ext_tests = []
         for a, b in (
+            ("ext_formulalm_v3_q5_k_m", "ext_base_1_7b_0shot"),
+            ("ext_formulalm_v3_q5_k_m", "ext_base_1_7b_5shot"),
+            ("ext_formulalm_v3_q5_k_m", "ext_formulalm_q5_k_m"),
+            ("ext_formulalm_v3_fp16", "ext_base_1_7b_0shot"),
             ("ext_formulalm_q5_k_m", "ext_base_1_7b_0shot"),
             ("ext_formulalm_q5_k_m", "ext_base_1_7b_5shot"),
         ):
@@ -360,6 +390,8 @@ def compute_all_stats() -> dict[str, Any]:
         _, ext_syn_aligned = _align_outcomes(ext_syn_preds)
         ext_syn_tests = []
         for a, b in (
+            ("ext_formulalm_v3_q5_k_m", "ext_base_1_7b_0shot"),
+            ("ext_formulalm_v3_q5_k_m", "ext_base_1_7b_5shot"),
             ("ext_formulalm_q5_k_m", "ext_base_1_7b_0shot"),
             ("ext_formulalm_q5_k_m", "ext_base_1_7b_5shot"),
         ):

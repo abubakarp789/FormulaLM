@@ -104,7 +104,7 @@
           ]
         },
         "colab_q5_k_m": {
-          "label": "FormulaLM Q5_K_M (Colab llama-server)",
+          "label": "FormulaLM v2 Q5_K_M (Colab llama-server)",
           "k": 45,
           "n": 50,
           "execution_accuracy": 0.9,
@@ -116,9 +116,145 @@
             0.8,
             0.98
           ]
+        },
+        "local_v3_q5_k_m": {
+          "label": "FormulaLM v3 Q5_K_M (Local CPU, Shipped)",
+          "k": 45,
+          "n": 50,
+          "execution_accuracy": 0.9,
+          "wilson_95_ci": [
+            0.7864,
+            0.9565
+          ],
+          "bootstrap_95_ci": [
+            0.82,
+            0.98
+          ]
+        },
+        "v3_fp16": {
+          "label": "FormulaLM v3 (Merged FP16, Colab T4)",
+          "k": 47,
+          "n": 50,
+          "execution_accuracy": 0.94,
+          "wilson_95_ci": [
+            0.8378,
+            0.9794
+          ],
+          "bootstrap_95_ci": [
+            0.86,
+            1.0
+          ]
         }
       },
       "paired_mcnemar": [
+        {
+          "n": 50,
+          "acc_a": 0.9,
+          "acc_b": 0.46,
+          "delta_pp": 44.0,
+          "both_correct": 22,
+          "both_wrong": 4,
+          "a_only": 23,
+          "b_only": 1,
+          "discordant": 24,
+          "p_value": 2.9802322387695312e-06,
+          "significant_0_05": true,
+          "significant_0_01": true,
+          "system_a": "local_v3_q5_k_m",
+          "system_a_label": "FormulaLM v3 Q5_K_M (Local CPU, Shipped)",
+          "system_b": "base_1_7b_0shot",
+          "system_b_label": "Base Qwen3-1.7B (0-shot)"
+        },
+        {
+          "n": 50,
+          "acc_a": 0.9,
+          "acc_b": 0.58,
+          "delta_pp": 32.0,
+          "both_correct": 28,
+          "both_wrong": 4,
+          "a_only": 17,
+          "b_only": 1,
+          "discordant": 18,
+          "p_value": 0.00014495849609375,
+          "significant_0_05": true,
+          "significant_0_01": true,
+          "system_a": "local_v3_q5_k_m",
+          "system_a_label": "FormulaLM v3 Q5_K_M (Local CPU, Shipped)",
+          "system_b": "base_1_7b_5shot",
+          "system_b_label": "Base Qwen3-1.7B (5-shot)"
+        },
+        {
+          "n": 50,
+          "acc_a": 0.9,
+          "acc_b": 0.56,
+          "delta_pp": 34.0,
+          "both_correct": 27,
+          "both_wrong": 4,
+          "a_only": 18,
+          "b_only": 1,
+          "discordant": 19,
+          "p_value": 7.62939453125e-05,
+          "significant_0_05": true,
+          "significant_0_01": true,
+          "system_a": "local_v3_q5_k_m",
+          "system_a_label": "FormulaLM v3 Q5_K_M (Local CPU, Shipped)",
+          "system_b": "base_4b_0shot",
+          "system_b_label": "Base Qwen3-4B (0-shot, CPU)"
+        },
+        {
+          "n": 50,
+          "acc_a": 0.9,
+          "acc_b": 0.86,
+          "delta_pp": 4.0,
+          "both_correct": 43,
+          "both_wrong": 5,
+          "a_only": 2,
+          "b_only": 0,
+          "discordant": 2,
+          "p_value": 0.5,
+          "significant_0_05": false,
+          "significant_0_01": false,
+          "system_a": "local_v3_q5_k_m",
+          "system_a_label": "FormulaLM v3 Q5_K_M (Local CPU, Shipped)",
+          "system_b": "local_q5_k_m",
+          "system_b_label": "FormulaLM Q5_K_M (Local CPU)"
+        },
+        {
+          "n": 50,
+          "acc_a": 0.94,
+          "acc_b": 0.56,
+          "delta_pp": 38.0,
+          "both_correct": 28,
+          "both_wrong": 3,
+          "a_only": 19,
+          "b_only": 0,
+          "discordant": 19,
+          "p_value": 3.814697265625e-06,
+          "significant_0_05": true,
+          "significant_0_01": true,
+          "system_a": "v3_fp16",
+          "system_a_label": "FormulaLM v3 (Merged FP16, Colab T4)",
+          "system_b": "base_4b_0shot",
+          "system_b_label": "Base Qwen3-4B (0-shot, CPU)"
+        },
+        {
+          "n": 50,
+          "acc_a": 0.94,
+          "acc_b": 0.88,
+          "delta_pp": 6.0,
+          "both_correct": 44,
+          "both_wrong": 3,
+          "a_only": 3,
+          "b_only": 0,
+          "discordant": 3,
+          "p_value": 0.25,
+          "significant_0_05": false,
+          "significant_0_01": false,
+          "system_a": "v3_fp16",
+          "system_a_label": "FormulaLM v3 (Merged FP16, Colab T4)",
+          "system_b": "ft_v2_bf16",
+          "system_b_label": "Fine-tuned v2-ship (LoRA, BF16)"
+        },
         {
           "n": 50,
           "acc_a": 0.86,
@@ -187,7 +323,7 @@
           "significant_0_05": true,
           "significant_0_01": true,
           "system_a": "colab_q5_k_m",
-          "system_a_label": "FormulaLM Q5_K_M (Colab llama-server)",
+          "system_a_label": "FormulaLM v2 Q5_K_M (Colab llama-server)",
           "system_b": "base_1_7b_0shot",
           "system_b_label": "Base Qwen3-1.7B (0-shot)"
         },
@@ -205,7 +341,7 @@
           "significant_0_05": true,
           "significant_0_01": true,
           "system_a": "colab_q5_k_m",
-          "system_a_label": "FormulaLM Q5_K_M (Colab llama-server)",
+          "system_a_label": "FormulaLM v2 Q5_K_M (Colab llama-server)",
           "system_b": "base_1_7b_5shot",
           "system_b_label": "Base Qwen3-1.7B (5-shot)"
         },
@@ -223,7 +359,7 @@
           "significant_0_05": true,
           "significant_0_01": true,
           "system_a": "colab_q5_k_m",
-          "system_a_label": "FormulaLM Q5_K_M (Colab llama-server)",
+          "system_a_label": "FormulaLM v2 Q5_K_M (Colab llama-server)",
           "system_b": "base_4b_0shot",
           "system_b_label": "Base Qwen3-4B (0-shot, CPU)"
         },
@@ -378,7 +514,7 @@
           ]
         },
         "ext_formulalm_q5_k_m": {
-          "label": "FormulaLM Q5_K_M (0-shot, CPU)",
+          "label": "FormulaLM v2 Q5_K_M (0-shot, CPU)",
           "k": 12,
           "n": 56,
           "execution_accuracy": 0.2143,
@@ -390,24 +526,106 @@
             0.1071,
             0.3214
           ]
+        },
+        "ext_formulalm_v3_q5_k_m": {
+          "label": "FormulaLM v3 Q5_K_M (0-shot, CPU, Shipped)",
+          "k": 17,
+          "n": 56,
+          "execution_accuracy": 0.3036,
+          "wilson_95_ci": [
+            0.199,
+            0.4334
+          ],
+          "bootstrap_95_ci": [
+            0.1964,
+            0.4286
+          ]
+        },
+        "ext_formulalm_v3_fp16": {
+          "label": "FormulaLM v3 (Merged FP16, Colab T4)",
+          "k": 18,
+          "n": 56,
+          "execution_accuracy": 0.3214,
+          "wilson_95_ci": [
+            0.214,
+            0.4518
+          ],
+          "bootstrap_95_ci": [
+            0.1964,
+            0.4464
+          ]
         }
       },
       "paired_mcnemar": [
         {
           "n": 56,
-          "acc_a": 0.2143,
+          "acc_a": 0.3036,
           "acc_b": 0.1071,
-          "delta_pp": 10.71,
-          "both_correct": 3,
-          "both_wrong": 41,
+          "delta_pp": 19.64,
+          "both_correct": 4,
+          "both_wrong": 37,
+          "a_only": 13,
+          "b_only": 2,
+          "discordant": 15,
+          "p_value": 0.00738525390625,
+          "significant_0_05": true,
+          "significant_0_01": true,
+          "system_a": "ext_formulalm_v3_q5_k_m",
+          "system_a_label": "FormulaLM v3 Q5_K_M (0-shot, CPU, Shipped)",
+          "system_b": "ext_base_1_7b_0shot",
+          "system_b_label": "Base Qwen3-1.7B (0-shot, CPU)"
+        },
+        {
+          "n": 56,
+          "acc_a": 0.3036,
+          "acc_b": 0.1071,
+          "delta_pp": 19.64,
+          "both_correct": 5,
+          "both_wrong": 38,
+          "a_only": 12,
+          "b_only": 1,
+          "discordant": 13,
+          "p_value": 0.00341796875,
+          "significant_0_05": true,
+          "significant_0_01": true,
+          "system_a": "ext_formulalm_v3_q5_k_m",
+          "system_a_label": "FormulaLM v3 Q5_K_M (0-shot, CPU, Shipped)",
+          "system_b": "ext_base_1_7b_5shot",
+          "system_b_label": "Base Qwen3-1.7B (5-shot, CPU)"
+        },
+        {
+          "n": 56,
+          "acc_a": 0.3036,
+          "acc_b": 0.2143,
+          "delta_pp": 8.93,
+          "both_correct": 8,
+          "both_wrong": 35,
           "a_only": 9,
-          "b_only": 3,
-          "discordant": 12,
-          "p_value": 0.14599609375,
+          "b_only": 4,
+          "discordant": 13,
+          "p_value": 0.266845703125,
           "significant_0_05": false,
           "significant_0_01": false,
-          "system_a": "ext_formulalm_q5_k_m",
-          "system_a_label": "FormulaLM Q5_K_M (0-shot, CPU)",
+          "system_a": "ext_formulalm_v3_q5_k_m",
+          "system_a_label": "FormulaLM v3 Q5_K_M (0-shot, CPU, Shipped)",
+          "system_b": "ext_formulalm_q5_k_m",
+          "system_b_label": "FormulaLM v2 Q5_K_M (0-shot, CPU)"
+        },
+        {
+          "n": 56,
+          "acc_a": 0.3214,
+          "acc_b": 0.1071,
+          "delta_pp": 21.43,
+          "both_correct": 4,
+          "both_wrong": 36,
+          "a_only": 14,
+          "b_only": 2,
+          "discordant": 16,
+          "p_value": 0.004180908203125,
+          "significant_0_05": true,
+          "significant_0_01": true,
+          "system_a": "ext_formulalm_v3_fp16",
+          "system_a_label": "FormulaLM v3 (Merged FP16, Colab T4)",
           "system_b": "ext_base_1_7b_0shot",
           "system_b_label": "Base Qwen3-1.7B (0-shot, CPU)"
         },
@@ -425,7 +643,25 @@
           "significant_0_05": false,
           "significant_0_01": false,
           "system_a": "ext_formulalm_q5_k_m",
-          "system_a_label": "FormulaLM Q5_K_M (0-shot, CPU)",
+          "system_a_label": "FormulaLM v2 Q5_K_M (0-shot, CPU)",
+          "system_b": "ext_base_1_7b_0shot",
+          "system_b_label": "Base Qwen3-1.7B (0-shot, CPU)"
+        },
+        {
+          "n": 56,
+          "acc_a": 0.2143,
+          "acc_b": 0.1071,
+          "delta_pp": 10.71,
+          "both_correct": 3,
+          "both_wrong": 41,
+          "a_only": 9,
+          "b_only": 3,
+          "discordant": 12,
+          "p_value": 0.14599609375,
+          "significant_0_05": false,
+          "significant_0_01": false,
+          "system_a": "ext_formulalm_q5_k_m",
+          "system_a_label": "FormulaLM v2 Q5_K_M (0-shot, CPU)",
           "system_b": "ext_base_1_7b_5shot",
           "system_b_label": "Base Qwen3-1.7B (5-shot, CPU)"
         }
@@ -463,7 +699,7 @@
           ]
         },
         "ext_formulalm_q5_k_m": {
-          "label": "FormulaLM Q5_K_M (0-shot, CPU)",
+          "label": "FormulaLM v2 Q5_K_M (0-shot, CPU)",
           "k": 50,
           "n": 56,
           "execution_accuracy": 0.8929,
@@ -475,9 +711,73 @@
             0.8036,
             0.9643
           ]
+        },
+        "ext_formulalm_v3_q5_k_m": {
+          "label": "FormulaLM v3 Q5_K_M (0-shot, CPU, Shipped)",
+          "k": 49,
+          "n": 56,
+          "execution_accuracy": 0.875,
+          "wilson_95_ci": [
+            0.7637,
+            0.9381
+          ],
+          "bootstrap_95_ci": [
+            0.7857,
+            0.9464
+          ]
+        },
+        "ext_formulalm_v3_fp16": {
+          "label": "FormulaLM v3 (Merged FP16, Colab T4)",
+          "k": 49,
+          "n": 56,
+          "execution_accuracy": 0.875,
+          "wilson_95_ci": [
+            0.7637,
+            0.9381
+          ],
+          "bootstrap_95_ci": [
+            0.7857,
+            0.9464
+          ]
         }
       },
       "paired_mcnemar": [
+        {
+          "n": 56,
+          "acc_a": 0.875,
+          "acc_b": 0.6786,
+          "delta_pp": 19.64,
+          "both_correct": 35,
+          "both_wrong": 4,
+          "a_only": 14,
+          "b_only": 3,
+          "discordant": 17,
+          "p_value": 0.012725830078125,
+          "significant_0_05": true,
+          "significant_0_01": false,
+          "system_a": "ext_formulalm_v3_q5_k_m",
+          "system_a_label": "FormulaLM v3 Q5_K_M (0-shot, CPU, Shipped)",
+          "system_b": "ext_base_1_7b_0shot",
+          "system_b_label": "Base Qwen3-1.7B (0-shot, CPU)"
+        },
+        {
+          "n": 56,
+          "acc_a": 0.875,
+          "acc_b": 0.6429,
+          "delta_pp": 23.21,
+          "both_correct": 32,
+          "both_wrong": 3,
+          "a_only": 17,
+          "b_only": 4,
+          "discordant": 21,
+          "p_value": 0.007197380065917969,
+          "significant_0_05": true,
+          "significant_0_01": true,
+          "system_a": "ext_formulalm_v3_q5_k_m",
+          "system_a_label": "FormulaLM v3 Q5_K_M (0-shot, CPU, Shipped)",
+          "system_b": "ext_base_1_7b_5shot",
+          "system_b_label": "Base Qwen3-1.7B (5-shot, CPU)"
+        },
         {
           "n": 56,
           "acc_a": 0.8929,
@@ -492,7 +792,7 @@
           "significant_0_05": true,
           "significant_0_01": true,
           "system_a": "ext_formulalm_q5_k_m",
-          "system_a_label": "FormulaLM Q5_K_M (0-shot, CPU)",
+          "system_a_label": "FormulaLM v2 Q5_K_M (0-shot, CPU)",
           "system_b": "ext_base_1_7b_0shot",
           "system_b_label": "Base Qwen3-1.7B (0-shot, CPU)"
         },
@@ -510,7 +810,7 @@
           "significant_0_05": true,
           "significant_0_01": true,
           "system_a": "ext_formulalm_q5_k_m",
-          "system_a_label": "FormulaLM Q5_K_M (0-shot, CPU)",
+          "system_a_label": "FormulaLM v2 Q5_K_M (0-shot, CPU)",
           "system_b": "ext_base_1_7b_5shot",
           "system_b_label": "Base Qwen3-1.7B (5-shot, CPU)"
         }

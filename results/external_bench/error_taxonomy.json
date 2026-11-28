@@ -11,7 +11,11 @@
     },
     {
       "key": "ext_formulalm_q5_k_m",
-      "label": "FormulaLM Q5_K_M (0-shot)"
+      "label": "FormulaLM v2 Q5_K_M (0-shot)"
+    },
+    {
+      "key": "ext_formulalm_v3_q5_k_m",
+      "label": "FormulaLM v3 Q5_K_M (Shipped)"
     }
   ],
   "outcome_breakdown": {
@@ -41,6 +45,15 @@
       "unsupported_function": 2,
       "runtime_excel_error": 3,
       "non_formula": 0
+    },
+    "ext_formulalm_v3_q5_k_m": {
+      "correct": 17,
+      "wrong_value_valid_exec": 18,
+      "circular_reference": 8,
+      "syntax_error": 3,
+      "unsupported_function": 4,
+      "runtime_excel_error": 6,
+      "non_formula": 0
     }
   },
   "pattern_buckets": {
@@ -51,7 +64,8 @@
       "correct": {
         "ext_base_1_7b_0shot": 6,
         "ext_base_1_7b_5shot": 5,
-        "ext_formulalm_q5_k_m": 11
+        "ext_formulalm_q5_k_m": 11,
+        "ext_formulalm_v3_q5_k_m": 14
       },
       "task_ids": [
         "ssb_10747",
@@ -100,7 +114,8 @@
       "correct": {
         "ext_base_1_7b_0shot": 0,
         "ext_base_1_7b_5shot": 0,
-        "ext_formulalm_q5_k_m": 0
+        "ext_formulalm_q5_k_m": 0,
+        "ext_formulalm_v3_q5_k_m": 1
       },
       "task_ids": [
         "ssb_16511",
@@ -118,7 +133,8 @@
       "correct": {
         "ext_base_1_7b_0shot": 0,
         "ext_base_1_7b_5shot": 0,
-        "ext_formulalm_q5_k_m": 0
+        "ext_formulalm_q5_k_m": 0,
+        "ext_formulalm_v3_q5_k_m": 1
       },
       "task_ids": [
         "ssb_36277",
@@ -135,7 +151,8 @@
       "correct": {
         "ext_base_1_7b_0shot": 0,
         "ext_base_1_7b_5shot": 1,
-        "ext_formulalm_q5_k_m": 1
+        "ext_formulalm_q5_k_m": 1,
+        "ext_formulalm_v3_q5_k_m": 1
       },
       "task_ids": [
         "ssb_38823",
@@ -151,7 +168,8 @@
       "correct": {
         "ext_base_1_7b_0shot": 0,
         "ext_base_1_7b_5shot": 0,
-        "ext_formulalm_q5_k_m": 0
+        "ext_formulalm_q5_k_m": 0,
+        "ext_formulalm_v3_q5_k_m": 0
       },
       "task_ids": [
         "ssb_58723",
@@ -165,7 +183,8 @@
       "correct": {
         "ext_base_1_7b_0shot": 0,
         "ext_base_1_7b_5shot": 0,
-        "ext_formulalm_q5_k_m": 0
+        "ext_formulalm_q5_k_m": 0,
+        "ext_formulalm_v3_q5_k_m": 0
       },
       "task_ids": [
         "ssb_46897",
@@ -191,6 +210,11 @@
           "k": 11,
           "n": 37,
           "accuracy": 0.2973
+        },
+        "ext_formulalm_v3_q5_k_m": {
+          "k": 14,
+          "n": 37,
+          "accuracy": 0.3784
         }
       }
     },
@@ -211,6 +235,11 @@
           "k": 1,
           "n": 19,
           "accuracy": 0.0526
+        },
+        "ext_formulalm_v3_q5_k_m": {
+          "k": 3,
+          "n": 19,
+          "accuracy": 0.1579
         }
       }
     }

@@ -345,7 +345,8 @@ def summarize_results(results_root: Path) -> str:
     order = [
         ("ext_base_1_7b_0shot", "Base `Qwen3-1.7B` (0-shot, Ollama Q4_K_M)"),
         ("ext_base_1_7b_5shot", "Base `Qwen3-1.7B` (5-shot, Ollama Q4_K_M)"),
-        ("ext_formulalm_q5_k_m", "**FormulaLM `Q5_K_M` (Shipped 1.7B, 0-shot)**"),
+        ("ext_formulalm_q5_k_m", "FormulaLM `v2 Q5_K_M` (1.7B, 0-shot)"),
+        ("ext_formulalm_v3_q5_k_m", "**FormulaLM `v3 Q5_K_M` (Shipped 1.7B, 0-shot)**"),
     ]
     loaded: list[tuple[str, str, dict[str, Any]]] = []
     for run_name, label in order:
@@ -397,8 +398,10 @@ def summarize_results(results_root: Path) -> str:
         )
         comp_json["systems"][run_name] = m
 
-    # Add concrete wins & honest failures for FormulaLM if present
-    flm_preds_file = results_root / "ext_formulalm_q5_k_m" / "predictions.jsonl"
+    # Add concrete wins & honest failures for shipped FormulaLM (prefer v3 if present)
+    flm_preds_file = results_root / "ext_formulalm_v3_q5_k_m" / "predictions.jsonl"
+    if not flm_preds_file.exists():
+        flm_preds_file = results_root / "ext_formulalm_q5_k_m" / "predictions.jsonl"
     base_preds_file = results_root / "ext_base_1_7b_0shot" / "predictions.jsonl"
     if flm_preds_file.exists():
         flm_preds = [

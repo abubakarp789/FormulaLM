@@ -17,6 +17,7 @@ def test_taxonomy_counts_sum_to_56_for_all_models() -> None:
     for sys_key, counts in data["outcome_breakdown"].items():
         assert sum(counts.values()) == n, f"Mismatch for {sys_key}"
 
+    assert data["outcome_breakdown"]["ext_formulalm_v3_q5_k_m"]["correct"] == 17
     assert data["outcome_breakdown"]["ext_formulalm_q5_k_m"]["correct"] == 12
     assert data["outcome_breakdown"]["ext_base_1_7b_0shot"]["correct"] == 6
     assert data["outcome_breakdown"]["ext_base_1_7b_5shot"]["correct"] == 6

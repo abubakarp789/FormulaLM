@@ -5,9 +5,9 @@
   Enforces OLLAMA_MAX_LOADED_MODELS=1 (for 8 GB RAM laptops). Works on a clean clone
   without a pre-populated models/ folder:
   1. If 'formulalm' is already registered in Ollama (e.g. from the Quick-Start), uses it directly.
-  2. Otherwise checks models\gguf_v2\formulalm-qwen3-1.7b-v2-q5_k_m.gguf; if absent, downloads it
+  2. Otherwise checks models\gguf_v3\formulalm-qwen3-1.7b-v3-q5_k_m.gguf; if absent, downloads it
      automatically from Hugging Face (-DownloadSource hf) or ModelScope (-DownloadSource modelscope)
-     into models\gguf_v2\ and runs 'ollama create formulalm -f deploy/Modelfile'.
+     into models\gguf_v3\ and runs 'ollama create formulalm -f deploy/Modelfile'.
 .EXAMPLE
   .\scripts\run_demo.ps1
   .\scripts\run_demo.ps1 -DownloadSource modelscope
@@ -65,8 +65,8 @@ if ($Backend -eq 'ollama') {
     $hasTag = ($existingNames -contains $Model) -or ($existingNames -contains "${Model}:latest")
 
     if (-not $hasTag -and $Model -eq 'formulalm') {
-        $ggufDir = Join-Path $RepoRoot 'models\gguf_v2'
-        $ggufFile = 'formulalm-qwen3-1.7b-v2-q5_k_m.gguf'
+        $ggufDir = Join-Path $RepoRoot 'models\gguf_v3'
+        $ggufFile = 'formulalm-qwen3-1.7b-v3-q5_k_m.gguf'
         $ggufPath = Join-Path $ggufDir $ggufFile
         $modelfilePath = Join-Path $RepoRoot 'deploy\Modelfile'
 

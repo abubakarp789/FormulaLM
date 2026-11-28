@@ -1,0 +1,67 @@
+# FormulaLM QLoRA v3 fine-tuning configuration (real-workbook generalization sprint).
+# Builds on v2 with max_seq_length=1024 and train_v3.jsonl (6,500 v2 + 3,500 execution-verified
+# synthetic real-workbook examples with Sample cells, target-cell non-circularity, side-by-side
+# tables, 2D matrix INDEX/MATCH/MATCH, drag-down anchors, wildcards, and blank-guarded nested IFs).
+# Frozen v1/v2 configs, val.jsonl, test_real_v2, and external_bench remain untouched.
+
+run_name: qlora_v3
+seed: 42
+
+model:
+  base_id: Qwen/Qwen3-1.7B
+  base_revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+  load_in_4bit: true
+  enable_thinking: false
+  max_seq_length: 1024
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.0
+  bias: none
+  use_rslora: false
+  use_gradient_checkpointing: unsloth
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+training:
+  # 10,000 train_v3 / 16 eff batch = 625 steps (~22-25 min on free Colab Tesla T4).
+  num_train_epochs: 1
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  per_device_eval_batch_size: 4
+  learning_rate: 1.5e-4
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.06
+  weight_decay: 0.05
+  optim: adamw_8bit
+  max_grad_norm: 1.0
+  logging_steps: 25
+  eval_steps: 100
+  save_steps: 100
+  save_total_limit: 3
+  load_best_model_at_end: true
+  metric_for_best_model: eval_loss
+  packing: false
+
+smoke_test:
+  train_examples: 200
+  val_examples: 50
+  num_train_epochs: 1
+  logging_steps: 2
+  eval_steps: 6
+  save_steps: 12
+
+data:
+  train_file: data/processed/train_v3.jsonl
+  val_file: data/processed/val_v3.jsonl
+
+hub:
+  hf_repo_id: abubakar56/formulalm-qwen3-1.7b-lora-v3
+  private: false

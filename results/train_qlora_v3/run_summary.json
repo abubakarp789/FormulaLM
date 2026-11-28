@@ -1,0 +1,51 @@
+{
+  "run_name": "qlora_v3",
+  "smoke": false,
+  "env": "colab",
+  "seed": 42,
+  "model_id": "Qwen/Qwen3-1.7B",
+  "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "loaded_revision": "a972f4304f86a0a705d35b378d7a7675d58063a7",
+  "git_commit": "fd234a694d9432be5b15dbca4752f7da3083f046",
+  "python": "3.13.16",
+  "gpu": "Tesla T4",
+  "gpu_total_gb": 14.56,
+  "peak_vram_gb": 4.24,
+  "training_seconds": 1566.78,
+  "total_seconds": 1633.21,
+  "train_metrics": {
+    "train_runtime": 1565.2428,
+    "train_samples_per_second": 6.389,
+    "train_steps_per_second": 0.399,
+    "total_flos": 1.840444634472653e+16,
+    "train_loss": 0.030442313611507416,
+    "epoch": 1.0
+  },
+  "best_eval_loss": 0.00155,
+  "best_model_checkpoint": "/content/drive/MyDrive/FormulaLM/v3/qlora_v3/checkpoints/checkpoint-300",
+  "token_stats": {
+    "train_n": 10000,
+    "train_p50": 163,
+    "train_p99": 463,
+    "train_max": 501,
+    "val_n": 700,
+    "val_max": 502,
+    "max_seq_length": 1024
+  },
+  "data_sha256": {
+    "train": "f828eb1cfbc6522834ab4d0b926f099a1174e25f28c81f410f2a03f9918e6c71",
+    "val": "1993fa4fcaf2f56959171e64783110b58b8597c83a1b28421ca410361bd6fec5"
+  },
+  "package_versions": {
+    "unsloth": "2026.11.12",
+    "unsloth_zoo": "2026.11.12",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "trl": "0.22.2",
+    "peft": "0.21.2",
+    "datasets": "4.3.0",
+    "bitsandbytes": "0.50.2"
+  },
+  "adapter_dir": "/content/drive/MyDrive/FormulaLM/v3/qlora_v3/adapter",
+  "loss_csv": "/content/drive/MyDrive/FormulaLM/v3/qlora_v3/loss_log.csv"
+}

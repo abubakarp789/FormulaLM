@@ -1,0 +1,32 @@
+{
+  "config": {
+    "run_name": "v3_fp16_real_v2",
+    "backend": "transformers:/content/formulalm_v3_export/merged_fp16",
+    "base_model_id": "/content/formulalm_v3_export/merged_fp16",
+    "base_revision": null,
+    "model_provenance": {
+      "base_model_id": "/content/formulalm_v3_export/merged_fp16",
+      "base_revision": null,
+      "adapter": null,
+      "adapter_revision": null,
+      "adapter_config_base_model": null,
+      "load_in_4bit": false,
+      "dtype": "torch.float16",
+      "enable_thinking": false
+    },
+    "dataset": "data/test_real_v2/test_real_v2.csv",
+    "seed": 42,
+    "temperature": 0.0,
+    "max_tokens": 96,
+    "few_shot": 0,
+    "few_shot_source": null,
+    "few_shot_ids": [],
+    "batch_size": 4,
+    "limit": null,
+    "resume": true
+  },
+  "git_commit": "fd234a694d9432be5b15dbca4752f7da3083f046",
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "created_utc": "2026-11-28T14:44:41+00:00"
+}

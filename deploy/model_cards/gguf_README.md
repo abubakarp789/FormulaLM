@@ -17,31 +17,30 @@ tags:
 - qwen-local-hackathon-2026
 ---
 
-# FormulaLM — Qwen3-1.7B v2 (GGUF)
+# FormulaLM — Qwen3-1.7B v3 (GGUF)
 
-**FormulaLM** is a 1.7B Qwen3 model fine-tuned with QLoRA and quantized to GGUF to run locally on CPU-only laptops. Given a spreadsheet schema and a plain-English request, it outputs **only a single executable Excel formula starting with `=`** (no prose, no markdown), evaluated by actually executing formulas against independent pandas ground truths.
+**FormulaLM** is a 1.7B Qwen3 model fine-tuned with QLoRA and quantized to GGUF to run locally on CPU-only laptops. Given a spreadsheet schema and a plain-English request, it outputs **only a single executable Excel formula starting with `=`** (no prose, no markdown), evaluated by actually executing formulas against independent pandas ground truths and real workbooks.
 
-- **Primary shipping file:** `formulalm-qwen3-1.7b-v2-q5_k_m.gguf` (**1,199.6 MB**, `Q5_K_M`, recommended from measured accuracy/RAM/speed data)
-- **Optional files in this repo:** `formulalm-qwen3-1.7b-v2-q8_0.gguf` (`1,749.5 MB`) and `formulalm-qwen3-1.7b-v2-q4_k_m.gguf` (`1,056.1 MB`)
-- **Ollama Modelfiles included:** `Modelfile` (primary `Q5_K_M`), `Modelfile.Q5_K_M`, `Modelfile.Q8_0`, `Modelfile.Q4_K_M`
+- **Primary shipping file (`v3-ship`):** `formulalm-qwen3-1.7b-v3-q5_k_m.gguf` (**1,199.6 MB**, `Q5_K_M`) — **90.0% (45/50)** on `test_real_v2` locally on CPU (`94.0%` FP16; beats 2.4× larger stock `Qwen3-4B-Instruct-2507` `56.0%` by **`+34.0 pp`**, exact McNemar `p = 7.63e-05`) and **30.4% (17/56, `2.83×` base, `p = 0.0074`)** on independent NeurIPS 2024 `SpreadsheetBench Verified 400` (`32.1%` FP16 = `3.0×` base).
+- **Previous `v2` quantization study files in this repo:** `formulalm-qwen3-1.7b-v2-q5_k_m.gguf` (`1,199.6 MB`), `formulalm-qwen3-1.7b-v2-q8_0.gguf` (`1,749.5 MB`), and `formulalm-qwen3-1.7b-v2-q4_k_m.gguf` (`1,056.1 MB`)
+- **Ollama Modelfiles included:** `Modelfile` (primary `v3` `Q5_K_M`), `Modelfile.v3.Q5_K_M`, `Modelfile.Q5_K_M` (`v2`), `Modelfile.Q8_0` (`v2`), `Modelfile.Q4_K_M` (`v2`)
 - **Base model:** [`Qwen/Qwen3-1.7B`](https://huggingface.co/Qwen/Qwen3-1.7B) (revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, **Apache-2.0**)
-- **LoRA adapter (v2-ship):** [`abubakar56/formulalm-qwen3-1.7b-lora-v2`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora-v2) (commit `e2dd7e8115406ffcdbbdfa60d6f2f10b4aaf2595`)
-- **Frozen fallback (v1-frozen):** [`abubakar56/formulalm-qwen3-1.7b-lora`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora) (commit `d9909249c496134ecc72e1d77bdc22e6e0461537`)
-- **Source code & evaluation harness:** [`abubakarp789/FormulaLM`](https://github.com/abubakarp789/FormulaLM) (MIT code license)
+- **LoRA adapters:** [`v3-ship`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora-v3) · [`v2`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora-v2) (`e2dd7e81`) · [`v1-frozen`](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-lora) (`d9909249`)
+- **Source code, CLI & Gradio app:** [`abubakarp789/FormulaLM`](https://github.com/abubakarp789/FormulaLM) (MIT code license)
 - **Author:** Abu Bakar (GitHub: [`abubakarp789`](https://github.com/abubakarp789); Hugging Face and ModelScope: `abubakar56`)
 - **License:** **Apache-2.0**, inherited from [`Qwen/Qwen3-1.7B`](https://huggingface.co/Qwen/Qwen3-1.7B). Full credit to the Qwen team for Qwen3 and to Junaid Shaukat & Qwen Pakistan ([`junaiddshaukat/finetune-anywhere`](https://github.com/junaiddshaukat/finetune-anywhere)) for the hackathon starter approach.
 
 ---
 
-## Quick Start — Run Locally with Ollama (`Q5_K_M`)
+## Quick Start — Run Locally with Ollama (`v3 Q5_K_M`)
 
-Requires [Ollama](https://ollama.com) (tested on **Windows 11, Intel Core i5-8365U, 8 GB RAM, CPU-only, Ollama `0.40.18`** — uses **1,476 MB RAM** and runs at **11.3 tok/s**).
+Requires [Ollama](https://ollama.com) (tested on **Windows 11, Intel Core i5-8365U, 8 GB RAM, CPU-only, Ollama `0.40.18`** — uses **1,703 MB RAM** / **10.7 tok/s** on `v3 Q5_K_M`; `1,476 MB` / `11.3 tok/s` on `v2 Q5_K_M`).
 
 ```bash
-# 1. Download the primary Q5_K_M GGUF and Modelfile into a clean folder
+# 1. Download the primary v3 Q5_K_M GGUF and Modelfile into a clean folder
 mkdir formulalm-local && cd formulalm-local
-curl -L -o formulalm-qwen3-1.7b-v2-q5_k_m.gguf \
-  https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-gguf/resolve/main/formulalm-qwen3-1.7b-v2-q5_k_m.gguf
+curl -L -o formulalm-qwen3-1.7b-v3-q5_k_m.gguf \
+  https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-gguf/resolve/main/formulalm-qwen3-1.7b-v3-q5_k_m.gguf
 curl -L -o Modelfile \
   https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-gguf/resolve/main/Modelfile
 
@@ -62,13 +61,13 @@ Request: Total Net Amount for the Mirehaven branch"
 # Expected output: =SUMIF(C2:C115,"Mirehaven",F2:F115)
 ```
 
-*(ModelScope users can download `formulalm-qwen3-1.7b-v2-q5_k_m.gguf` and `Modelfile` from `https://www.modelscope.ai/models/abubakar56/formulalm-qwen3-1.7b-gguf` and run the exact same `ollama create formulalm -f Modelfile` step.)*
+*(ModelScope users can download `formulalm-qwen3-1.7b-v3-q5_k_m.gguf` and `Modelfile` from `https://www.modelscope.ai/models/abubakar56/formulalm-qwen3-1.7b-gguf` and run the exact same `ollama create formulalm -f Modelfile` step.)*
 
 ## Quick Start — Run Locally with `llama.cpp`
 
 ```bash
 # Start llama-server (CPU-only laptop: -ngl 0; GPU: -ngl 99)
-llama-server -m formulalm-qwen3-1.7b-v2-q5_k_m.gguf -ngl 0 -c 2048 --port 8080
+llama-server -m formulalm-qwen3-1.7b-v3-q5_k_m.gguf -ngl 0 -c 2048 --port 8080
 
 # Query via /completion using the exact Qwen3 non-thinking prompt format
 curl http://127.0.0.1:8080/completion -H "Content-Type: application/json" -d '{

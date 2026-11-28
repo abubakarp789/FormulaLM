@@ -1,0 +1,138 @@
+{
+  "run_name": "v3_fp16_real_v2",
+  "backend": "transformers:/content/formulalm_v3_export/merged_fp16",
+  "dataset": "data/test_real_v2/test_real_v2.csv",
+  "seed": 42,
+  "few_shot": 0,
+  "few_shot_ids": [],
+  "max_tokens": 96,
+  "overall": {
+    "n": 50,
+    "syntax_valid_rate": 1.0,
+    "exec_ok_rate": 0.98,
+    "execution_accuracy": 0.94,
+    "exact_match_rate": 0.88,
+    "raw_format_ok_rate": 1.0,
+    "avg_latency_ms": 610.98,
+    "p50_latency_ms": 435.05,
+    "p95_latency_ms": 2267.87
+  },
+  "by_category": {
+    "aggregation": {
+      "n": 10,
+      "syntax_valid_rate": 1.0,
+      "exec_ok_rate": 1.0,
+      "execution_accuracy": 1.0,
+      "exact_match_rate": 1.0,
+      "raw_format_ok_rate": 1.0,
+      "avg_latency_ms": 761.18,
+      "p50_latency_ms": 435.05,
+      "p95_latency_ms": 2267.87
+    },
+    "conditional_aggregation": {
+      "n": 15,
+      "syntax_valid_rate": 1.0,
+      "exec_ok_rate": 0.9333,
+      "execution_accuracy": 0.8667,
+      "exact_match_rate": 0.8,
+      "raw_format_ok_rate": 1.0,
+      "avg_latency_ms": 645.44,
+      "p50_latency_ms": 424.04,
+      "p95_latency_ms": 2267.87
+    },
+    "date": {
+      "n": 5,
+      "syntax_valid_rate": 1.0,
+      "exec_ok_rate": 1.0,
+      "execution_accuracy": 1.0,
+      "exact_match_rate": 0.8,
+      "raw_format_ok_rate": 1.0,
+      "avg_latency_ms": 649.36,
+      "p50_latency_ms": 506.9,
+      "p95_latency_ms": 1161.34
+    },
+    "logic": {
+      "n": 5,
+      "syntax_valid_rate": 1.0,
+      "exec_ok_rate": 1.0,
+      "execution_accuracy": 0.8,
+      "exact_match_rate": 0.8,
+      "raw_format_ok_rate": 1.0,
+      "avg_latency_ms": 413.91,
+      "p50_latency_ms": 417.86,
+      "p95_latency_ms": 480.46
+    },
+    "lookup": {
+      "n": 5,
+      "syntax_valid_rate": 1.0,
+      "exec_ok_rate": 1.0,
+      "execution_accuracy": 1.0,
+      "exact_match_rate": 1.0,
+      "raw_format_ok_rate": 1.0,
+      "avg_latency_ms": 469.23,
+      "p50_latency_ms": 417.86,
+      "p95_latency_ms": 674.19
+    },
+    "math_and_composition": {
+      "n": 5,
+      "syntax_valid_rate": 1.0,
+      "exec_ok_rate": 1.0,
+      "execution_accuracy": 1.0,
+      "exact_match_rate": 1.0,
+      "raw_format_ok_rate": 1.0,
+      "avg_latency_ms": 649.36,
+      "p50_latency_ms": 506.9,
+      "p95_latency_ms": 1161.34
+    },
+    "text": {
+      "n": 5,
+      "syntax_valid_rate": 1.0,
+      "exec_ok_rate": 1.0,
+      "execution_accuracy": 1.0,
+      "exact_match_rate": 0.8,
+      "raw_format_ok_rate": 1.0,
+      "avg_latency_ms": 469.23,
+      "p50_latency_ms": 417.86,
+      "p95_latency_ms": 674.19
+    }
+  },
+  "by_difficulty": {
+    "1": {
+      "n": 20,
+      "syntax_valid_rate": 1.0,
+      "exec_ok_rate": 1.0,
+      "execution_accuracy": 1.0,
+      "exact_match_rate": 0.95,
+      "raw_format_ok_rate": 1.0,
+      "avg_latency_ms": 691.19,
+      "p50_latency_ms": 429.55,
+      "p95_latency_ms": 2267.87
+    },
+    "2": {
+      "n": 18,
+      "syntax_valid_rate": 1.0,
+      "exec_ok_rate": 1.0,
+      "execution_accuracy": 0.8889,
+      "exact_match_rate": 0.7778,
+      "raw_format_ok_rate": 1.0,
+      "avg_latency_ms": 585.34,
+      "p50_latency_ms": 429.55,
+      "p95_latency_ms": 2267.87
+    },
+    "3": {
+      "n": 12,
+      "syntax_valid_rate": 1.0,
+      "exec_ok_rate": 0.9167,
+      "execution_accuracy": 0.9167,
+      "exact_match_rate": 0.9167,
+      "raw_format_ok_rate": 1.0,
+      "avg_latency_ms": 515.75,
+      "p50_latency_ms": 452.18,
+      "p95_latency_ms": 1161.34
+    }
+  },
+  "error_breakdown": {
+    "runtime_error": 1,
+    "wrong_value": 2
+  }
+}

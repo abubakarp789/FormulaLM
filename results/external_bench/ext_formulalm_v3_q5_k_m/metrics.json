@@ -1,0 +1,60 @@
+{
+  "run_name": "ext_formulalm_v3_q5_k_m",
+  "model": "formulalm-v3",
+  "few_shot": 0,
+  "dataset": "data/external_bench/external_bench.csv",
+  "seed": 42,
+  "max_tokens": 96,
+  "num_ctx": 4096,
+  "peak_ram_mb": 1909.3,
+  "overall": {
+    "n": 56,
+    "k": 17,
+    "execution_accuracy": 0.3036,
+    "wilson_95_ci": [
+      0.199,
+      0.4334
+    ],
+    "syntax_valid_rate": 0.875,
+    "exec_ok_rate": 0.625,
+    "exact_match_rate": 0.0179,
+    "raw_format_ok_rate": 1.0,
+    "avg_latency_ms": 11698.86,
+    "median_latency_ms": 11031.09,
+    "avg_gen_tok_s": 9.91
+  },
+  "by_task_kind": {
+    "col_fill_first_cell": {
+      "n": 45,
+      "k": 13,
+      "execution_accuracy": 0.2889,
+      "wilson_95_ci": [
+        0.1773,
+        0.4337
+      ],
+      "syntax_valid_rate": 0.8444,
+      "exec_ok_rate": 0.6,
+      "exact_match_rate": 0.0,
+      "raw_format_ok_rate": 1.0,
+      "avg_latency_ms": 12307.23,
+      "median_latency_ms": 11782.9,
+      "avg_gen_tok_s": 9.76
+    },
+    "single_cell": {
+      "n": 11,
+      "k": 4,
+      "execution_accuracy": 0.3636,
+      "wilson_95_ci": [
+        0.1517,
+        0.6462
+      ],
+      "syntax_valid_rate": 1.0,
+      "exec_ok_rate": 0.7273,
+      "exact_match_rate": 0.0909,
+      "raw_format_ok_rate": 1.0,
+      "avg_latency_ms": 9210.07,
+      "median_latency_ms": 8419.98,
+      "avg_gen_tok_s": 10.49
+    }
+  }
+}

@@ -70,16 +70,17 @@ def _configure_style() -> None:
 
 def plot_headline_accuracy(out_path: Path) -> None:
     fh = _load_json("results/final_headline.json")
-    qc = _load_json("results/quant_comparison.json")
     lb = _load_json("results/local_benchmark/local_benchmark.json")
     ext = _load_json("results/external_bench/comparison.json")
     stats = _load_json("results/stats_summary.json")
 
     rv2_fh = fh["splits"]["test_real_v2"]["systems"]
-    rv2_q5_colab = qc["systems"]["quant_q5_k_m"]["splits"]["real_v2"]
     q5_local_entry = next(r for r in lb["results"] if r["quant_key"] == "q5_k_m")
     rv2_q5_local = q5_local_entry["splits"]["real_v2"]
-    rv2_base_4b = stats["splits"]["test_real_v2"]["systems"].get("base_4b_0shot")
+    rv2_stats_sys = stats["splits"]["test_real_v2"]["systems"]
+    rv2_base_4b = rv2_stats_sys.get("base_4b_0shot")
+    rv2_v3_local = rv2_stats_sys.get("local_v3_q5_k_m")
+    rv2_v3_fp16 = rv2_stats_sys.get("v3_fp16")
 
     # Panel A data (top-to-bottom progression)
     panel_a = [
@@ -88,13 +89,11 @@ def plot_headline_accuracy(out_path: Path) -> None:
     ]
     if rv2_base_4b is not None:
         panel_a.append(("Base Qwen3-4B-Instruct\n(0-shot, 2.5 GB CPU)", rv2_base_4b, AMBER))
-    panel_a.extend(
-        [
-            ("Fine-tuned v2-ship\n(LoRA, fp16)", rv2_fh["ft_v2"], BLUE),
-            ("FormulaLM Q5_K_M\n(Local CPU Ollama)", rv2_q5_local, EMERALD),
-            ("FormulaLM Q5_K_M\n(Colab llama-server)", rv2_q5_colab, EMERALD_DARK),
-        ]
-    )
+    panel_a.append(("FormulaLM v2 Q5_K_M\n(Local CPU Ollama)", rv2_q5_local, BLUE))
+    if rv2_v3_local is not None:
+        panel_a.append(("FormulaLM v3 Q5_K_M\n(Local CPU, Shipped)", rv2_v3_local, EMERALD))
+    if rv2_v3_fp16 is not None:
+        panel_a.append(("FormulaLM v3\n(Merged FP16, T4)", rv2_v3_fp16, EMERALD_DARK))
 
     # Panel B data (same-size 1.7B on external SpreadsheetBench Verified 400 subset)
     ext_sys = ext["systems"]
@@ -106,16 +105,24 @@ def plot_headline_accuracy(out_path: Path) -> None:
         ),
         ("Base Qwen3-1.7B\n(5-shot, Ollama)", ext_sys["ext_base_1_7b_5shot"]["overall"], SLATE_MID),
         (
-            "FormulaLM Q5_K_M\n(0-shot, Local CPU)",
+            "FormulaLM v2 Q5_K_M\n(0-shot, Local CPU)",
             ext_sys["ext_formulalm_q5_k_m"]["overall"],
-            EMERALD,
+            BLUE,
         ),
     ]
+    if "ext_formulalm_v3_q5_k_m" in ext_sys:
+        panel_b.append(
+            (
+                "FormulaLM v3 Q5_K_M\n(Shipped, Local CPU)",
+                ext_sys["ext_formulalm_v3_q5_k_m"]["overall"],
+                EMERALD,
+            )
+        )
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(13.8, 5.8), gridspec_kw={"width_ratios": [1.2, 1.0]}
+        1, 2, figsize=(14.2, 6.0), gridspec_kw={"width_ratios": [1.2, 1.05]}
     )
-    fig.subplots_adjust(top=0.75, bottom=0.13, left=0.18, right=0.97, wspace=0.42)
+    fig.subplots_adjust(top=0.75, bottom=0.13, left=0.18, right=0.97, wspace=0.43)
 
     fig.suptitle(
         "FormulaLM (Qwen3-1.7B): Before vs After Execution-Verified Accuracy",
@@ -188,20 +195,25 @@ def plot_headline_accuracy(out_path: Path) -> None:
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
 
-    if rv2_base_4b is not None:
+    if rv2_base_4b is not None and rv2_v3_local is not None:
         p4b = next(
             (
                 t["p_value"]
                 for t in stats["splits"]["test_real_v2"]["paired_mcnemar"]
-                if t["system_a"] == "local_q5_k_m" and t["system_b"] == "base_4b_0shot"
+                if t["system_a"] == "local_v3_q5_k_m" and t["system_b"] == "base_4b_0shot"
             ),
             None,
         )
-        p_txt = f"p = {p4b:.4f}" if p4b is not None else "McNemar"
+        p_txt = f"p = {p4b:.2e}" if p4b is not None and p4b < 1e-4 else (
+            f"p = {p4b:.4f}" if p4b is not None else "McNemar"
+        )
+        delta_4b = (
+            rv2_v3_local["execution_accuracy"] - rv2_base_4b["execution_accuracy"]
+        ) * 100.0
         ax1.text(
             0.5,
             0.96,
-            f"1.20 GB fine-tuned 1.7B beats 2.50 GB stock 4B by +30.0 pp ({p_txt}), 2.1x faster",
+            f"1.20 GB v3 1.7B beats 2.50 GB stock 4B by +{delta_4b:.1f} pp ({p_txt}), 2.0x faster",
             transform=ax1.transAxes,
             ha="center",
             va="top",
@@ -254,14 +266,14 @@ def plot_headline_accuracy(out_path: Path) -> None:
 
     ax2.set_yticks(y_b)
     ax2.set_yticklabels([lbl for lbl, _, _ in panel_b], fontsize=9.2)
-    ax2.invert_yaxis()
+    ax2.set_ylim(len(panel_b) - 0.35, -1.05)
     ax2.set_xlim(0, 82)
     ax2.set_xticks([0, 20, 40, 60, 80])
     ax2.set_xticklabels([f"{x}%" for x in [0, 20, 40, 60, 80]])
     ax2.set_xlabel("Execution Accuracy (%)", fontsize=9.8, fontweight="bold")
     ax2.set_title(
         "B. External Benchmark (SpreadsheetBench, N = 56)\n"
-        "Unseen MrExcel forum workbooks (1.7B, CPU)",
+        "Unseen MrExcel forum workbooks (1.7B, Local CPU)",
         fontsize=10.3,
         fontweight="bold",
         pad=10,
@@ -271,22 +283,36 @@ def plot_headline_accuracy(out_path: Path) -> None:
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
-    # Callout badge in open top-right whitespace of Panel B (zero overlap with bars/whiskers)
+    # Callout badge in top whitespace of Panel B (zero overlap with bars/whiskers)
     base_acc = ext_sys["ext_base_1_7b_0shot"]["overall"]["execution_accuracy"]
-    flm_acc = ext_sys["ext_formulalm_q5_k_m"]["overall"]["execution_accuracy"]
+    v3_key = (
+        "ext_formulalm_v3_q5_k_m"
+        if "ext_formulalm_v3_q5_k_m" in ext_sys
+        else "ext_formulalm_q5_k_m"
+    )
+    flm_acc = ext_sys[v3_key]["overall"]["execution_accuracy"]
     ratio = flm_acc / base_acc if base_acc > 0 else 0.0
+    p_ext = next(
+        (
+            t["p_value"]
+            for t in stats["splits"]["external_spreadsheetbench"]["paired_mcnemar"]
+            if t["system_a"] == v3_key and t["system_b"] == "ext_base_1_7b_0shot"
+        ),
+        None,
+    )
+    p_ext_txt = f"p = {p_ext:.4f}" if p_ext is not None else "McNemar"
     ax2.text(
-        0.97,
-        0.94,
-        f"{ratio:.1f}x base 1.7B accuracy\n89.3% vs 67.9% syntax valid",
+        0.5,
+        0.96,
+        f"v3: {ratio:.2f}x base 1.7B ({p_ext_txt}) | 87.5% vs 67.9% syntax",
         transform=ax2.transAxes,
-        ha="right",
+        ha="center",
         va="top",
-        fontsize=8.6,
+        fontsize=8.1,
         fontweight="bold",
         color=EMERALD_DARK,
         bbox={
-            "boxstyle": "round,pad=0.45",
+            "boxstyle": "round,pad=0.38",
             "facecolor": EMERALD_TINT,
             "edgecolor": EMERALD,
             "linewidth": 1.0,
